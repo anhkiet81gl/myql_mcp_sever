@@ -1,0 +1,1 @@
+"""MySQL MCP Server package."""

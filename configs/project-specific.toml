@@ -1,0 +1,40 @@
+# Project-Specific MySQL MCP Configuration
+# For a specific project/database
+
+[mysql]
+host = "localhost"
+port = 3306
+user = "project_user"
+password = "project_password"
+connection_timeout = 10
+query_timeout = 30
+
+[permissions]
+# Only allow specific database for this project
+allowed_databases = ["my_project_db"]
+
+# Read-only for production safety
+allow_write = false
+allow_delete = false
+
+enabled_tools = [
+    "query",
+    "list_tables",
+    "describe_table",
+    "explain_query",
+    "show_indexes",
+    "get_table_stats",
+    "export_data",
+    "get_foreign_keys",
+    "show_processlist",
+    "create_backup",
+    "get_database_schema",
+    "kill_query"
+    # Note: list_databases disabled for project-specific use
+]
+
+[logging]
+enabled = true
+log_queries = true
+log_results = true
+log_dir = "./logs/my_project"

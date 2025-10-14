@@ -1,0 +1,124 @@
+# MySQL MCP Server Configuration
+# Copy this file to config.toml and customize for your needs
+
+# =============================================================================
+# OPTION 1: Single Database Configuration (Simple)
+# =============================================================================
+# Use this for connecting to one MySQL server
+
+[mysql]
+host = "localhost"
+port = 3306
+user = "root"
+password = "your_password_here"
+connection_timeout = 10
+query_timeout = 30
+
+# Optional: Default database to use
+# default_database = "ec-site"
+
+# =============================================================================
+# OPTION 2: Multiple Database Profiles (Advanced)
+# =============================================================================
+# Uncomment and configure multiple database connections
+# Use with: claude mcp add mysql-dev --env DB_PROFILE=dev -- uv run python src/main.py
+
+# [mysql.profiles.dev]
+# host = "localhost"
+# port = 3306
+# user = "dev_user"
+# password = "dev_password"
+# allowed_databases = ["dev_db", "test_db"]
+
+# [mysql.profiles.staging]
+# host = "staging.example.com"
+# port = 3306
+# user = "staging_user"
+# password = "staging_password"
+# allowed_databases = ["staging_db"]
+
+# [mysql.profiles.prod]
+# host = "prod.example.com"
+# port = 3306
+# user = "readonly_user"
+# password = "prod_password"
+# allowed_databases = ["prod_db"]
+# # Production should be read-only!
+
+# =============================================================================
+# OPTION 3: Project-Specific Configuration
+# =============================================================================
+# Configure for specific projects/databases
+
+# [projects.ecommerce]
+# description = "E-commerce site database"
+# mysql_profile = "default"  # or "dev", "staging", "prod"
+# databases = ["ec-site"]
+# allow_write = false
+# allow_delete = false
+
+# [projects.analytics]
+# description = "Analytics database"
+# mysql_profile = "default"
+# databases = ["analytics_db"]
+# allow_write = true
+# allow_delete = false
+
+# =============================================================================
+# Permissions
+# =============================================================================
+
+[permissions]
+# Enable/disable write operations
+allow_write = false  # Allow INSERT, UPDATE
+allow_delete = false # Allow DELETE operations
+
+# Allowed databases (empty list = all databases allowed)
+# Set specific databases to restrict access
+allowed_databases = []
+
+# Example: Only allow specific databases
+# allowed_databases = ["ec-site", "test_db"]
+
+# Enabled MCP tools (includes new tools for performance analysis and data export)
+enabled_tools = [
+    "query",
+    "list_databases",
+    "list_tables",
+    "describe_table",
+    "explain_query",        # NEW: Analyze query execution plan with EXPLAIN
+    "show_indexes",         # NEW: Show table indexes and their structure
+    "get_table_stats",      # NEW: Get table statistics (size, row count, etc.)
+    "export_data",          # NEW: Export query results to JSON/CSV
+    "get_foreign_keys",     # NEW: Get foreign key relationships for tables
+    "show_processlist",     # NEW: Show currently running queries and processes
+    "create_backup",        # NEW: Create SQL backup using mysqldump
+    "get_database_schema",  # NEW: Get complete database schema with ER diagram
+    "kill_query"            # NEW: Kill running queries by process ID
+]
+
+# =============================================================================
+# Logging Configuration
+# =============================================================================
+
+[logging]
+enabled = true
+log_queries = true      # Log SQL queries
+log_results = true      # Log query results
+log_errors = true       # Log errors
+log_dir = "./logs"      # Log directory (auto-created)
+
+# Advanced logging options
+# log_level = "INFO"    # DEBUG, INFO, WARNING, ERROR
+# log_format = "json"   # "text" or "json"
+
+# =============================================================================
+# Environment-Specific Overrides
+# =============================================================================
+# You can create separate config files for different environments:
+# - config.dev.toml
+# - config.staging.toml
+# - config.prod.toml
+#
+# Then run with:
+# uv run python src/main.py config.dev.toml

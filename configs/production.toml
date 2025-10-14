@@ -1,0 +1,42 @@
+# Production Environment Configuration
+# Read-only and restrictive for safety
+
+[mysql]
+host = "prod-db.example.com"
+port = 3306
+user = "readonly_user"
+password = "prod_readonly_password"
+connection_timeout = 10
+query_timeout = 30
+
+[permissions]
+# Production is READ-ONLY
+allow_write = false
+allow_delete = false
+
+# Only allow specific production database
+allowed_databases = ["prod_db"]
+
+# Safe read-only tools for production
+enabled_tools = [
+    "query",                  # Read-only queries
+    "list_tables",
+    "describe_table",
+    "explain_query",          # Performance analysis
+    "show_indexes",           # Index inspection
+    "get_table_stats",        # Table statistics
+    "export_data",            # Data export
+    "get_foreign_keys",       # Schema inspection
+    "show_processlist",       # Monitor queries
+    "get_database_schema"     # Schema visualization
+    # list_databases disabled for security
+    # create_backup disabled (use dedicated backup system)
+    # kill_query disabled (requires special permissions)
+]
+
+[logging]
+enabled = true
+log_queries = true
+log_results = false  # Don't log results in production (data privacy)
+log_errors = true
+log_dir = "./logs/prod"

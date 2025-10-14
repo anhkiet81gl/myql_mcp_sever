@@ -1,0 +1,42 @@
+# Development Environment Configuration
+# More permissive for local development
+
+[mysql]
+host = "localhost"
+port = 3306
+user = "dev_user"
+password = "dev_password"
+connection_timeout = 10
+query_timeout = 30
+
+[permissions]
+# Allow write operations in development
+allow_write = true
+allow_delete = true  # Careful!
+
+# Allow all databases in development
+allowed_databases = []
+
+# All tools enabled
+enabled_tools = [
+    "query",
+    "list_databases",
+    "list_tables",
+    "describe_table",
+    "explain_query",
+    "show_indexes",
+    "get_table_stats",
+    "export_data",
+    "get_foreign_keys",
+    "show_processlist",
+    "create_backup",
+    "get_database_schema",
+    "kill_query"
+]
+
+[logging]
+enabled = true
+log_queries = true
+log_results = true
+log_errors = true
+log_dir = "./logs/dev"
